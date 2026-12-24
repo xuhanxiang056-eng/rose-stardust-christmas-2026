@@ -256,9 +256,10 @@ body.photo-focused #focus-exit{display:block}body.cinema #focus-exit{display:non
         let FilesetResolver, HandLandmarker;
 
         // Clean Database Name
-const DB_NAME = PORTABLE_DATA ? "GrandTreeShare_"+PORTABLE_DATA.id : "GrandTreeDB_v17_Clean"; 
+const PORTABLE_DATA=await fetch('./christmas-data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+        const DB_NAME = PORTABLE_DATA ? "GrandTreeShare_"+PORTABLE_DATA.id : "GrandTreeDB_v17_Clean"; 
         function settingKey(k){return PORTABLE_DATA ? "share:"+PORTABLE_DATA.id+":"+k : k;}
-        const PORTABLE_DATA=await fetch('./christmas-data.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+        
         const EXPORTED_DATA = null;
 
         let CONFIG = {
